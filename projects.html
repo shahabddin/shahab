@@ -28,17 +28,47 @@
             <div>
                 <h2 style="background-color: #546396; color: white; padding: 10px; text-align: center;">Projects</h2>
                 <article class="news-updates">
-                    <h3>Development of an Islam specific chatbot based on LLMs</h3>
-                    <p><em>Duration: March 2025 till date</em></p>
-                    <p>This is a side project that I started because of a dire need of easy access to authentic Islamic information. 
-                        The chatbot uses Paraphrase Multilingual MPNet Base V2 for sentence embedding and Ollama (llama3) as the local 
-                        LLM for query and response generation via Retrieval-Augmented Generation (RAG). Text is extracted from scanned 
-                        PDFs using Chandra OCR 2, a specialized 4B-parameter OCR model chosen for its accuracy with Arabic script and low 
-                        hallucination rates. The extracted text is chunked and stored in ChromaDB for semantic search. It is being trained 
-                        on authentic Islamic books such as Alrheeq-Ul-Makhtoom, with support for Urdu, Arabic, Farsi, Pashto and English 
-                        texts, as most of the Islamic corpus is in these languages. The chatbot will also be integrated with a voice 
-                        recognition system for a more simple and easy use.</p>
-                    </p>
+                    <h3>Multi-Source 3D Geospatial Digital Twin</h3>
+                    <p><em>Duration: October 2026 to Present</em></p>
+                    <p>Built an automated, configurable 3D Geospatial Digital Twin pipeline using Python, GDAL, Rasterio, GeoPandas,
+                        Shapely, PyProj, and DuckDB (GeoParquet) to fuse Copernicus DEM GLO-30, Sentinel-2 L2A (10 m RGB, NDVI, and NDWI),
+                        ESA WorldCover 10 m, JRC Global Surface Water, WorldPop 100 m, and Overture Maps across district-scale watersheds
+                        and urban corridors.</p>
+                    <p>Engineered EGM2008-to-WGS84 vertical datum alignment, hydro-enforced river channel carving, LoD1/LoD2 3D building
+                        synthesis with architectural typologies (trimesh, mapbox-earcut), OGC 3D Tiles 1.1, alongside interactive CesiumJS 
+                        and Three.js WebGL viewers featuring live Open-Meteo weather telemetry and automated geometry verification gates.</p>
+                    <div style="margin-top: 20px;">
+                        <video style="width: 100%; display: block;" autoplay muted playsinline loop controls preload="auto">
+                            <source src="media/twin.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </article>
+                <article class="news-updates">
+                    <h3>Multi-Sensor Forest Monitoring &amp; Canopy Height Estimation (Ehsas-e-Shajar)</h3>
+                    <p><em>Duration: September 2026 to Present</em></p>
+                    <p>Designed and validated a reproducible Earth observation pipeline (part of a larger forest monitoring initiative) for the Garhi Chandan forest
+                        (371.18 ha, permanent 10 m EPSG:32642 grid) fusing 690 Sentinel-2 L2A acquisitions (2019&ndash;2025 via
+                        Microsoft Planetary Computer STAC), Landsat 8/9, GEDI L2A (5,869 quality-screened shots), and ICESat-2
+                        (ATL08 &amp; ATL03/PhoREAL via SlideRule). Derived multispectral vegetation and built-up indices (NDVI, EVI, NDMI,
+                        NBR, NDRE, NDBI) and seasonal persistence composites (NDVI &ge; 0.30, NDVI &minus; NDBI &ge; 0.10) to screen
+                        non-vegetated observations prior to training.</p>
+                    <p>Implemented leakage-safe 500 m spatial block cross-validation with strict site-holdout evaluation and local
+                        mean-head transfer learning on a 5-member Lang et al. ensemble, resulting in 2020 GEDI RH98 bias from +4.601 m
+                        to &minus;0.135 m and MAE from 5.675 m to 2.149 m (RMSE = 2.814 m, 99.73% valid coverage across 37,017 forest
+                        pixels). Apart from that, implemented spaceborne mapping with a 0.5 m drone photogrammetric CHM (DSM &minus; DTM) from COPC LAZ
+                        point clouds (laspy, &gt;19M ground and vegetation points) and DeepForest tiled crown detection (256 trees,
+                        r = 0.865, MAE = 3.73 m vs. provider CHM), plus an evaluation of Meta CHMv2 (DINOv3 ViT-L/16 + DPT) with
+                        20-knot quantile-mapping calibration.</p>
+                    <img src="media/forest_canopy_map.jpg" alt="Garhi Chandan 2020 Canopy Height, Uncertainty, and Valid Scene Count Map" style="display: block; margin-left: auto; margin-right: auto; width: 100%;">
+                    <div style="display: flex; align-items: stretch; gap: 12px; margin-top: 15px; background: white; padding: 10px; box-sizing: border-box;">
+                        <div style="flex: 1.9074; min-width: 0; display: flex; align-items: center;">
+                            <img src="media/forest_chmv2_preview.png" alt="Drone RGB Orthomosaic and 0.5 m Canopy Height Model Comparison" style="display: block; width: 100%; height: auto;">
+                        </div>
+                        <div style="flex: 0.9852; min-width: 0; display: flex; align-items: center;">
+                            <img style="width: 90%;" src="media/forest_crown_detections.jpg" alt="DeepForest Individual Tree Crown Detection on Drone Orthomosaic" style="display: block; width: 100%; height: auto;">
+                        </div>
+                    </div>
                 </article>
                 <article class="news-updates">
                     <h3>Development of a portable scanning system for the detection of sub-surface rivet-related defects in aircraft
@@ -73,23 +103,6 @@
                             </div>
                         </div>
                     </div>
-                </article>
-                <article class="news-updates">
-                    <h3>Development of a Graphical User Interface (GUI) for the database management of contractors' info of CAE</h3>
-                    <p><em>Duration: October 2024 to January 2025</em></p>
-                    <p>The contractors' information regarding their contracts with the College of Aeronautical Engineering (CAE), including
-                        the contract value, line item details, expected date of delivery etc. are all managed through a customised 
-                        GUI. New contract information can be added and existing updated based on the contract timeline.</p>
-                        <div class="video-container">
-                            <iframe 
-                            src="https://www.youtube.com/embed/pcSLsvCl5Mk?autoplay=1&mute=1&loop=1&playlist=pcSLsvCl5Mk&controls=1" 
-                            title="YouTube video player" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            referrerpolicy="strict-origin-when-cross-origin" 
-                            allowfullscreen>
-                            </iframe>
-                        </div>
                 </article>
                 <article class="news-updates">
                     <h3>Development of Lock-in Thermography system for thermographic scanning</h3>
